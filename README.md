@@ -35,10 +35,41 @@ Aplikasi dikembangkan menggunakan **PHP Native** dan **MySQL** dengan koneksi da
 
 ### 🔄 Pengembangan Selanjutnya
 
-* [ ] Registrasi pengguna
-* [ ] Hak akses multi-role
-* [ ] Export laporan PDF/Excel
-* [ ] Responsive design untuk mobile
+### 1. 👥 Manajemen User (Admin Panel)
+
+* [ ] Membuat halaman `users.php` untuk CRUD pengguna (khusus admin).
+* [ ] Menambahkan tabel `users` pada database.
+* [ ] Mengubah sistem login agar menggunakan tabel `users`.
+* [ ] Mengimplementasikan `password_hash()` dan `password_verify()` untuk keamanan password.
+* [ ] Menambahkan `session role` (admin dan mahasiswa).
+* [ ] Membatasi akses halaman dan menu berdasarkan role pengguna.
+
+### 2. 📄 Export Laporan PDF & Excel
+
+* [ ] Menambahkan fitur export data kegiatan ke format Excel menggunakan **PhpSpreadsheet**.
+* [ ] Menambahkan fitur export laporan PDF menggunakan **Dompdf** atau **TCPDF**.
+* [ ] Menambahkan tombol **Export PDF** dan **Export Excel** pada halaman laporan.
+
+### 3. 🔐 Peningkatan Keamanan & User Experience
+
+* [ ] Mengimplementasikan hash password saat registrasi pengguna.
+* [ ] Menambahkan validasi **CSRF Token** pada form.
+* [ ] Membatasi tipe dan ukuran file upload.
+* [ ] Menambahkan log aktivitas pengguna.
+* [ ] Menambahkan notifikasi sistem menggunakan session alert atau real-time notification.
+
+### 4. 📊 Dashboard Interaktif
+
+* [ ] Mengintegrasikan **Chart.js** untuk visualisasi data.
+* [ ] Menampilkan grafik kegiatan per bulan.
+* [ ] Menampilkan statistik kegiatan berdasarkan kategori atau tipe.
+
+### 5. 🎓 Fitur Mahasiswa (Frontend)
+
+* [ ] Pendaftaran kegiatan oleh mahasiswa.
+* [ ] Upload tugas atau dokumen kegiatan.
+* [ ] Menampilkan riwayat partisipasi kegiatan mahasiswa.
+
 
 ---
 
