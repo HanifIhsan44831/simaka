@@ -461,6 +461,11 @@ $ttdList = $pdo->query("SELECT * FROM kegiatan WHERE ttd_path IS NOT NULL ORDER 
         <a href="ttd.php" class="nav-item active"><i class="fa-solid fa-signature"></i> TTD Digital</a>
         <a href="laporan.php" class="nav-item"><i class="fa-solid fa-chart-bar"></i> Laporan</a>
         <a href="media.php" class="nav-item"><i class="fa-solid fa-photo-film"></i> Media</a>
+           <?php if ($user['role'] === 'admin'): ?>
+        <a href="users.php" class="nav-item">
+            <i class="fa-solid fa-users-gear"></i> Manajemen User
+        </a>
+        <?php endif; ?>
     </div>
     <div class="sidebar-footer">
         <div class="status-dot"></div>

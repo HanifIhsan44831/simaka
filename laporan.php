@@ -74,34 +74,23 @@ $perBulan = $pdo->query("SELECT DATE_FORMAT(tanggal,'%Y-%m') bulan, COUNT(*) jum
         html { scroll-behavior: smooth; }
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            font-size: 14px;
-            line-height: 1.5;
-            background: var(--background);
-            color: var(--text-primary);
-            display: flex;
-            height: 100vh;
-            overflow: hidden;
+            font-size: 14px; line-height: 1.5;
+            background: var(--background); color: var(--text-primary);
+            display: flex; height: 100vh; overflow: hidden;
             -webkit-font-smoothing: antialiased;
         }
         a { text-decoration: none; color: inherit; }
 
         /* ─── SIDEBAR ────────────────────────────────────────────── */
         .sidebar {
-            width: var(--sidebar-w);
-            background: var(--surface);
+            width: var(--sidebar-w); background: var(--surface);
             border-right: 1px solid var(--border);
-            display: flex;
-            flex-direction: column;
-            flex-shrink: 0;
-            z-index: 40;
-            transition: transform var(--transition);
+            display: flex; flex-direction: column; flex-shrink: 0;
+            z-index: 40; transition: transform var(--transition);
         }
         .sidebar-logo {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 20px 20px 18px;
-            border-bottom: 1px solid var(--border);
+            display: flex; align-items: center; gap: 12px;
+            padding: 20px 20px 18px; border-bottom: 1px solid var(--border);
         }
         .logo-mark {
             width: 38px; height: 38px;
@@ -128,6 +117,7 @@ $perBulan = $pdo->query("SELECT DATE_FORMAT(tanggal,'%Y-%m') bulan, COUNT(*) jum
         .nav-item:hover { background: var(--surface-2); color: var(--text-primary); }
         .nav-item.active { background: var(--primary-light); color: var(--primary); font-weight: 600; }
         .nav-item.active i { color: var(--primary); }
+        .sidebar-divider { height: 1px; background: var(--border); margin: 8px 12px; }
         .sidebar-footer {
             padding: 16px 20px; border-top: 1px solid var(--border);
             margin-top: auto; display: flex; align-items: center; gap: 8px;
@@ -187,40 +177,49 @@ $perBulan = $pdo->query("SELECT DATE_FORMAT(tanggal,'%Y-%m') bulan, COUNT(*) jum
         /* ─── PAGE TOOLBAR ───────────────────────────────────────── */
         .page-toolbar {
             display: flex; justify-content: space-between; align-items: center;
-            margin-bottom: 24px; gap: 16px;
+            margin-bottom: 24px; gap: 16px; flex-wrap: wrap;
         }
-        .page-title {
-            font-size: 20px; font-weight: 700; color: var(--text-primary);
-            letter-spacing: -.4px; margin-bottom: 2px;
+        .page-title   { font-size: 20px; font-weight: 700; color: var(--text-primary); letter-spacing: -.4px; margin-bottom: 2px; }
+        .page-subtitle{ font-size: 13px; color: var(--text-secondary); }
+        .page-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+        /* ─── BUTTONS ────────────────────────────────────────────── */
+        .btn {
+            display: inline-flex; align-items: center; gap: 7px;
+            padding: 9px 16px; border-radius: var(--radius-md); font-size: 13.5px;
+            font-weight: 600; font-family: inherit; cursor: pointer; border: none;
+            transition: all var(--transition); white-space: nowrap; text-decoration: none;
         }
-        .page-subtitle { font-size: 13px; color: var(--text-secondary); }
+        .btn i { font-size: 13px; }
+        .btn-primary { background: var(--primary); color: #fff; }
+        .btn-primary:hover { background: var(--primary-hover); box-shadow: 0 4px 12px var(--primary-ring); transform: translateY(-1px); }
+        .btn-primary:active { transform: translateY(0); }
+        .btn-outline {
+            background: var(--surface); color: var(--text-secondary);
+            border: 1px solid var(--border);
+        }
+        .btn-outline:hover { background: var(--surface-2); color: var(--text-primary); border-color: var(--border-focus); }
+        .btn-success {
+            background: var(--success-light); color: var(--success-text);
+            border: 1px solid #bbf7d0;
+        }
+        .btn-success:hover { background: var(--success); color: #fff; border-color: var(--success); }
 
         /* ─── STAT CARDS ─────────────────────────────────────────── */
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 16px;
-            margin-bottom: 28px;
+            gap: 16px; margin-bottom: 28px;
         }
         .stat-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-lg);
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            transition: all var(--transition);
-            box-shadow: var(--shadow-sm);
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: var(--radius-lg); padding: 20px;
+            display: flex; flex-direction: column; gap: 12px;
+            transition: all var(--transition); box-shadow: var(--shadow-sm);
         }
-        .stat-card:hover {
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-md);
-            border-color: var(--border-focus);
-        }
+        .stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--border-focus); }
         .stat-icon {
-            width: 40px; height: 40px;
-            border-radius: var(--radius-md);
+            width: 40px; height: 40px; border-radius: var(--radius-md);
             display: flex; align-items: center; justify-content: center;
             font-size: 17px; flex-shrink: 0;
         }
@@ -228,10 +227,7 @@ $perBulan = $pdo->query("SELECT DATE_FORMAT(tanggal,'%Y-%m') bulan, COUNT(*) jum
         .stat-icon-cyan   { background: var(--cyan-light);    color: var(--cyan-text); }
         .stat-icon-violet { background: var(--violet-light);  color: var(--violet-text); }
         .stat-icon-amber  { background: var(--amber-light);   color: var(--amber-text); }
-        .stat-value {
-            font-size: 30px; font-weight: 700; color: var(--text-primary);
-            letter-spacing: -.5px; line-height: 1;
-        }
+        .stat-value { font-size: 30px; font-weight: 700; color: var(--text-primary); letter-spacing: -.5px; line-height: 1; }
         .stat-label { font-size: 12.5px; color: var(--text-secondary); font-weight: 500; }
 
         /* ─── SECTION HEADER ─────────────────────────────────────── */
@@ -239,55 +235,32 @@ $perBulan = $pdo->query("SELECT DATE_FORMAT(tanggal,'%Y-%m') bulan, COUNT(*) jum
             display: flex; align-items: center; justify-content: space-between;
             margin-bottom: 16px;
         }
-        .section-title {
-            font-size: 15px; font-weight: 700; color: var(--text-primary); letter-spacing: -.2px;
-        }
-        .section-subtitle { font-size: 12px; color: var(--text-secondary); margin-top: 1px; }
+        .section-title   { font-size: 15px; font-weight: 700; color: var(--text-primary); letter-spacing: -.2px; }
+        .section-subtitle{ font-size: 12px; color: var(--text-secondary); margin-top: 1px; }
 
         /* ─── TABLE CARD ─────────────────────────────────────────── */
         .table-card {
             background: var(--surface); border: 1px solid var(--border);
-            border-radius: var(--radius-lg); overflow: hidden;
-            box-shadow: var(--shadow-sm);
+            border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm);
         }
         table { width: 100%; border-collapse: collapse; }
         thead tr { border-bottom: 1px solid var(--border); }
         thead th {
-            background: var(--surface-2);
-            color: var(--text-muted);
+            background: var(--surface-2); color: var(--text-muted);
             font-size: 11px; font-weight: 600;
             text-transform: uppercase; letter-spacing: .06em;
-            padding: 10px 20px; white-space: nowrap;
-            text-align: left;
+            padding: 10px 20px; white-space: nowrap; text-align: left;
         }
-        tbody tr {
-            border-bottom: 1px solid var(--border);
-            transition: background var(--transition);
-        }
+        tbody tr { border-bottom: 1px solid var(--border); transition: background var(--transition); }
         tbody tr:last-child { border-bottom: none; }
         tbody tr:hover td { background: var(--primary-light); }
-        tbody td {
-            padding: 13px 20px;
-            font-size: 13.5px;
-            color: var(--text-primary);
-            vertical-align: middle;
-        }
+        tbody td { padding: 13px 20px; font-size: 13.5px; color: var(--text-primary); vertical-align: middle; }
 
         /* ─── BAR CHART ──────────────────────────────────────────── */
         .bar-col { display: flex; align-items: center; gap: 12px; }
-        .bar-wrap {
-            flex: 1; height: 6px; background: var(--surface-2);
-            border-radius: var(--radius-full); overflow: hidden;
-        }
-        .bar-fill {
-            height: 100%; background: var(--primary);
-            border-radius: var(--radius-full);
-            transition: width 0.8s cubic-bezier(.16,1,.3,1);
-        }
-        .bar-count {
-            min-width: 24px; text-align: right;
-            font-size: 13px; font-weight: 600; color: var(--text-primary);
-        }
+        .bar-wrap { flex: 1; height: 6px; background: var(--surface-2); border-radius: var(--radius-full); overflow: hidden; }
+        .bar-fill { height: 100%; background: var(--primary); border-radius: var(--radius-full); transition: width 0.8s cubic-bezier(.16,1,.3,1); }
+        .bar-count { min-width: 28px; text-align: right; font-size: 13px; font-weight: 600; color: var(--text-primary); }
 
         /* ─── BADGE ──────────────────────────────────────────────── */
         .badge {
@@ -302,10 +275,7 @@ $perBulan = $pdo->query("SELECT DATE_FORMAT(tanggal,'%Y-%m') bulan, COUNT(*) jum
 
         /* ─── ANIMATE IN ─────────────────────────────────────────── */
         .animate-in { animation: fadeUp .4s cubic-bezier(.16,1,.3,1) both; }
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(14px); }
-            to   { opacity: 1; transform: translateY(0); }
-        }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 
         /* ─── SCROLLBAR ──────────────────────────────────────────── */
         .content::-webkit-scrollbar { width: 5px; }
@@ -330,6 +300,8 @@ $perBulan = $pdo->query("SELECT DATE_FORMAT(tanggal,'%Y-%m') bulan, COUNT(*) jum
         }
         @media (max-width: 420px) {
             .stats-grid { grid-template-columns: 1fr; }
+            .page-actions { width: 100%; }
+            .page-actions .btn { flex: 1; justify-content: center; }
         }
     </style>
 </head>
@@ -351,6 +323,11 @@ $perBulan = $pdo->query("SELECT DATE_FORMAT(tanggal,'%Y-%m') bulan, COUNT(*) jum
         <a href="ttd.php" class="nav-item"><i class="fa-solid fa-signature"></i> TTD Digital</a>
         <a href="laporan.php" class="nav-item active"><i class="fa-solid fa-chart-bar"></i> Laporan</a>
         <a href="media.php" class="nav-item"><i class="fa-solid fa-photo-film"></i> Media</a>
+        <?php if ($user['role'] === 'admin'): ?>
+        <a href="users.php" class="nav-item">
+            <i class="fa-solid fa-users-gear"></i> Manajemen User
+        </a>
+        <?php endif; ?>
     </div>
     <div class="sidebar-footer">
         <div class="status-dot"></div>
@@ -399,41 +376,41 @@ $perBulan = $pdo->query("SELECT DATE_FORMAT(tanggal,'%Y-%m') bulan, COUNT(*) jum
                 <div class="page-title">Laporan & Ringkasan</div>
                 <div class="page-subtitle">Statistik keseluruhan data sistem SIMAKA</div>
             </div>
+            <div class="page-actions">
+                <a href="export_pdf.php" target="_blank" class="btn btn-outline">
+                    <i class="fa-solid fa-file-pdf" style="color:#ef4444;"></i> Export PDF
+                </a>
+                <a href="export_excel.php" class="btn btn-success">
+                    <i class="fa-solid fa-file-csv"></i> Export CSV
+                </a>
+            </div>
         </div>
 
         <!-- Stat Cards -->
         <div class="stats-grid">
             <div class="stat-card">
-                <div class="stat-icon stat-icon-blue">
-                    <i class="fa-solid fa-calendar-check"></i>
-                </div>
+                <div class="stat-icon stat-icon-blue"><i class="fa-solid fa-calendar-check"></i></div>
                 <div>
                     <div class="stat-value"><?= $totalKegiatan ?></div>
                     <div class="stat-label">Total Kegiatan</div>
                 </div>
             </div>
             <div class="stat-card">
-                <div class="stat-icon stat-icon-cyan">
-                    <i class="fa-solid fa-file-lines"></i>
-                </div>
+                <div class="stat-icon stat-icon-cyan"><i class="fa-solid fa-file-lines"></i></div>
                 <div>
                     <div class="stat-value"><?= $totalDokumen ?></div>
                     <div class="stat-label">Total Dokumen</div>
                 </div>
             </div>
             <div class="stat-card">
-                <div class="stat-icon stat-icon-violet">
-                    <i class="fa-solid fa-signature"></i>
-                </div>
+                <div class="stat-icon stat-icon-violet"><i class="fa-solid fa-signature"></i></div>
                 <div>
                     <div class="stat-value"><?= $totalTTD ?></div>
                     <div class="stat-label">Tanda Tangan Digital</div>
                 </div>
             </div>
             <div class="stat-card">
-                <div class="stat-icon stat-icon-amber">
-                    <i class="fa-solid fa-photo-film"></i>
-                </div>
+                <div class="stat-icon stat-icon-amber"><i class="fa-solid fa-photo-film"></i></div>
                 <div>
                     <div class="stat-value"><?= $totalMedia ?></div>
                     <div class="stat-label">Total Media</div>
@@ -441,7 +418,7 @@ $perBulan = $pdo->query("SELECT DATE_FORMAT(tanggal,'%Y-%m') bulan, COUNT(*) jum
             </div>
         </div>
 
-        <!-- Per Bulan Table -->
+        <!-- Per Bulan -->
         <?php
         $maxJumlah = 0;
         foreach ($perBulan as $b) { if ($b['jumlah'] > $maxJumlah) $maxJumlah = $b['jumlah']; }
@@ -459,7 +436,7 @@ $perBulan = $pdo->query("SELECT DATE_FORMAT(tanggal,'%Y-%m') bulan, COUNT(*) jum
                     <tr>
                         <th>Bulan</th>
                         <th>Jumlah Kegiatan</th>
-                        <th style="width:200px;">Distribusi</th>
+                        <th style="width:220px;">Distribusi</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -468,12 +445,8 @@ $perBulan = $pdo->query("SELECT DATE_FORMAT(tanggal,'%Y-%m') bulan, COUNT(*) jum
                         $badgeClass = ['badge-blue','badge-cyan','badge-violet','badge-amber','badge-blue','badge-cyan'][$i % 6];
                     ?>
                     <tr>
-                        <td style="font-weight:500;">
-                            <?= date('F Y', strtotime($b['bulan'].'-01')) ?>
-                        </td>
-                        <td>
-                            <span class="badge <?= $badgeClass ?>"><?= $b['jumlah'] ?> kegiatan</span>
-                        </td>
+                        <td style="font-weight:500;"><?= date('F Y', strtotime($b['bulan'].'-01')) ?></td>
+                        <td><span class="badge <?= $badgeClass ?>"><?= $b['jumlah'] ?> kegiatan</span></td>
                         <td>
                             <div class="bar-col">
                                 <div class="bar-wrap">
@@ -486,8 +459,8 @@ $perBulan = $pdo->query("SELECT DATE_FORMAT(tanggal,'%Y-%m') bulan, COUNT(*) jum
                     <?php endforeach; ?>
                     <?php if (empty($perBulan)): ?>
                     <tr>
-                        <td colspan="3" style="text-align:center; padding:40px 20px; color:var(--text-muted);">
-                            <i class="fa-solid fa-chart-bar" style="font-size:24px; display:block; margin-bottom:10px; opacity:.4;"></i>
+                        <td colspan="3" style="text-align:center; padding:48px 20px; color:var(--text-muted);">
+                            <i class="fa-solid fa-chart-bar" style="font-size:24px; display:block; margin-bottom:10px; opacity:.35;"></i>
                             Belum ada data kegiatan
                         </td>
                     </tr>

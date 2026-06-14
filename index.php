@@ -1,6 +1,6 @@
 <?php
 session_start();
-
+require_once 'includes/config.php';
 // Cek jika sudah login, langsung ke dashboard
 if (isset($_SESSION['user'])) {
     header('Location: dashboard.php');
@@ -12,20 +12,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $nim = trim($_POST['nim'] ?? '');
     $pwd = $_POST['password'] ?? '';
 
-    // Demo validasi (ganti dengan database nanti)
-    $valid = false;
-    if ($pwd === 'simaka123' || (strtolower($nim) === 'admin' && $pwd === 'admin')) {
-        $valid = true;
-        $_SESSION['user'] = [
-            'nim' => $nim,
-            'nama' => ($nim === 'admin') ? 'Administrator' : 'Mahasiswa Demo',
-            'role' => ($nim === 'admin') ? 'admin' : 'mahasiswa'
-        ];
-        header('Location: dashboard.php');
-        exit;
+    if (empty($nim) || empty($pwd)) {
+        $error = 'NIM dan password harus diisi.';
+    } else {
+        // Cek ke database
+        $stmt = $pdo->prepare("SELECT * FROM users WHERE nim = ?");
+        $stmt->execute([$nim]);
+        $user = $stmt->fetch();
+        
+        if ($user && password_verify($pwd, $user['password'])) {
+            $_SESSION['user'] = [
+                'id'   => $user['id'],
+                'nim'  => $user['nim'],
+                'nama' => $user['nama'],
+                'role' => $user['role']
+            ];
+            header('Location: dashboard.php');
+            exit;
+        } else {
+            $error = 'NIM atau kata sandi tidak valid.';
+        }
     }
-
-    $error = 'NIM atau kata sandi tidak valid. Silakan coba lagi.';
 }
 ?>
 <!DOCTYPE html>
